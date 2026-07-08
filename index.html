@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3 Days of Silence | Castle Grace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FAF7F2;
+            --deep-charcoal: #1a1a1a;
+            --warm-gold: #C9A96E;
+            --soft-gold: #D4B896;
+            --muted-plum: #4A3542;
+            --warm-white: #FEFCF9;
+            --text-dark: #2C2C2C;
+            --text-medium: #4A4A4A;
+            --text-light: #6B6B6B;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            filter: brightness(0.75) saturate(1.05);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-content h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+            margin-top: 0.5rem;
+        }
+
+        .hero-date {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            color: var(--soft-gold);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-top: 2.5rem;
+        }
+
+        /* ===== LAYOUT ===== */
+        .page-width {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 3rem;
+        }
+
+        section { padding: 5rem 0; }
+
+        .body-copy {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            line-height: 2;
+        }
+
+        .body-copy p { margin-bottom: 1.5rem; }
+
+        .body-copy .emphasis {
+            font-style: italic;
+            color: var(--muted-plum);
+            font-weight: 500;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-divider {
+            width: 50px;
+            height: 1px;
+            background: var(--warm-gold);
+            margin: 3.5rem auto;
+        }
+
+        /* ===== OPENING SECTION (with resting image as translucent background) ===== */
+        .opening {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opening .opening-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .opening .opening-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            opacity: 0.12;
+        }
+
+        .opening .opening-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .opening .lead {
+            font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+            font-style: italic;
+            color: var(--text-dark);
+            max-width: 780px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            line-height: 2;
+        }
+
+        /* ===== TWO COLUMN ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .two-col img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* ===== CREEK SECTION ===== */
+        .creek-section {
+            position: relative;
+            padding: 7rem 0;
+            overflow: hidden;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+        }
+
+        .creek-section .creek-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .creek-section .creek-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+            filter: brightness(0.8);
+        }
+
+        .creek-section .creek-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .creek-section .creek-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+        }
+
+        .creek-section .creek-content h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+
+        .creek-section .creek-content p {
+            font-size: 1.15rem;
+            line-height: 2;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            color: rgba(255,255,255,0.95);
+        }
+
+        .creek-section .creek-content .emphasis {
+            color: var(--soft-gold);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* ===== FACILITATORS ===== */
+        .facilitators-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .facilitators-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+            -webkit-mask-image: radial-gradient(ellipse 90% 88% at center, black 65%, transparent 100%);
+            mask-image: radial-gradient(ellipse 90% 88% at center, black 65%, transparent 100%);
+        }
+
+        .facilitators-grid .body-copy {
+            font-style: italic;
+        }
+
+        /* ===== HANDS ACCENT ===== */
+        .hands-accent-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: stretch;
+        }
+
+        .hands-accent-grid .hands-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hands-accent-grid .hands-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            background: var(--cream);
+        }
+
+        .hands-accent-grid .hands-text blockquote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--muted-plum);
+            line-height: 2;
+            max-width: 400px;
+            border-left: 2px solid var(--warm-gold);
+            padding-left: 1.5rem;
+        }
+
+        /* ===== DETAILS / CTA ===== */
+        .details {
+            background: var(--warm-white);
+            text-align: center;
+            padding: 6rem 0;
+        }
+
+        .details h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            color: var(--muted-plum);
+            margin-bottom: 0.75rem;
+        }
+
+        .details .date-line {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            letter-spacing: 0.2em;
+            color: var(--warm-gold);
+            margin-bottom: 2.5rem;
+        }
+
+        .details .offerings {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            color: var(--text-dark);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+        }
+
+        .details .price {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .details .price-note {
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+            color: var(--text-medium);
+            font-style: italic;
+            margin-bottom: 3rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1rem, 1.8vw, 1.2rem);
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #fff;
+            background: var(--muted-plum);
+            padding: 1.3rem 4rem;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--muted-plum);
+            border-color: var(--muted-plum);
+        }
+
+        /* ===== LIVING ROOM ===== */
+        .living-room-section img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--deep-charcoal);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer p {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 0.15em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .page-width { padding: 0 2rem; }
+            .two-col { grid-template-columns: 1fr; gap: 2.5rem; }
+            .facilitators-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .hands-accent-grid { grid-template-columns: 1fr; }
+            .hands-accent-grid .hands-img { height: 300px; }
+            .living-room-section img { height: 350px; }
+            section { padding: 3.5rem 0; }
+            .creek-section { padding: 5rem 0; min-height: 500px; }
+        }
+
+        @media (max-width: 600px) {
+            .page-width { padding: 0 1.5rem; }
+            .cta-button { padding: 1.1rem 2.5rem; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="images/castle.png" alt="Castle Grace at sunset in the mountains">
+        </div>
+        <div class="hero-content">
+            <h1>3 Days of Silence</h1>
+            <p class="hero-subtitle">A Silent Meditation &amp; Yoga Retreat</p>
+            <p class="hero-date">July 16–19 &nbsp;·&nbsp; Castle Grace</p>
+        </div>
+    </section>
+
+    <!-- OPENING COPY (resting image as very translucent background) -->
+    <section class="opening">
+        <div class="opening-bg">
+            <img src="images/resting.png" alt="">
+        </div>
+        <div class="opening-content page-width fade-in">
+            <p class="lead">There comes a point on the devotional path where focusing on "healing" is no longer the top priority; you're aware on some level you're already healed and that it's just a matter of softening your grip on everything in the way.</p>
+
+            <div class="section-divider"></div>
+
+            <div class="body-copy text-center">
+                <p>You've done the work.<br>
+                You've reclaimed what was hidden;<br>
+                Named what was buried; and<br>
+                Brought yourself back from places that once felt unreachable.</p>
+
+                <p>You know the maps.<br>
+                You've already been walking others through the territory.</p>
+
+                <p class="emphasis">But now something else is calling…</p>
+
+                <p>It's not another modality, workshop or process.<br>
+                Not even for just your unique expression; but for your <em>conscious creatorship</em>.</p>
+
+                <p>The kind that carries the embodied authority of everything you've lived and learned.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDITATION PROFILE + TEXT (two column) -->
+    <section style="background: var(--cream); padding-top: 0;">
+        <div class="page-width fade-in">
+            <div class="two-col">
+                <div>
+                    <img src="images/meditation-profile.png" alt="Deep meditation in stillness">
+                </div>
+                <div class="body-copy">
+                    <p>What you're being called to is a place where your signal emanates an altogether different kind of power — a deeper and quieter wisdom that's impossible to perform or fake.</p>
+
+                    <p>It doesn't come from doing more, or knowing more.<br>
+                    It comes from stopping everything you're doing.<br>
+                    Turning off the tech.<br>
+                    Dropping into silence.</p>
+
+                    <p>And giving yourself the space to remember, beneath and beyond your mind, what's yours to create from that stream of learned wisdom you came to bring through you and into the world with full power and grace.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CREEK SECTION (full image, NOT cropped, people softened, creek sharp) -->
+    <section class="creek-section">
+        <div class="creek-bg">
+            <img src="images/creek.jpeg" alt="Mountain creek near Castle Grace">
+        </div>
+        <div class="creek-content page-width">
+            <h2>The Power of the Group Field</h2>
+            <p>You already have practices that prepare you for "inspired doing". Movement. Breath. Silence. Nature. And they work… up to a point.</p>
+            <p>But if you've done your fair share of workshops and group processes, you already know that there are some things that no amount of personal practice can reach. There are some things that need others, by design, and that are only available to us by participating in a group field.</p>
+            <p class="emphasis">That's what these 3 days at Castle Grace are for.</p>
+            <p>To create the conditions in which the frequency you came in with can make itself known and heard with greater clarity.</p>
+        </div>
+    </section>
+
+    <!-- FACILITATORS (image + text side by side) -->
+    <section style="background: var(--cream);">
+        <div class="page-width fade-in">
+            <div class="facilitators-grid">
+                <div>
+                    <img src="images/facilitators.png" alt="Your guides for 3 Days of Silence">
+                </div>
+                <div class="body-copy" style="font-style: italic;">
+                    <p>We are not teachers here. We are women who have lived inside a particular kind of alchemical fire for a long time — who have discovered, through lived experience, that we can only grow so far alone.</p>
+
+                    <p>The age of 'authority over' is being superseded by sovereign participation.</p>
+
+                    <p>We're offering you the benefits of a field that's gone deep together. One that has been tended, tested, and forged over a decade of real ongoing relationship.</p>
+
+                    <p style="font-weight: 600; color: var(--muted-plum);">What happens inside it is between you and God.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HANDS + QUOTE -->
+    <div class="hands-accent-grid">
+        <img class="hands-img" src="images/hands.png" alt="Hands at rest in contemplation">
+        <div class="hands-text">
+            <blockquote>It doesn't come from doing more, or knowing more. It comes from stopping everything you're doing.</blockquote>
+        </div>
+    </div>
+
+    <!-- LIVING ROOM IMAGE -->
+    <div class="living-room-section">
+        <img src="images/livingroom.webp" alt="Intimate gathering space at Castle Grace">
+    </div>
+
+    <!-- DETAILS & CTA -->
+    <section class="details">
+        <div class="page-width fade-in">
+            <p class="date-line">July 16–19</p>
+            <h2>Castle Grace</h2>
+
+            <p class="offerings">3 Immersive Days of Silence, Stillness, Yoga, Breathwork, Nourishment and Nature.</p>
+
+            <p class="price">$1,495</p>
+            <p class="price-note">Accommodations &amp; Ayurvedic-inspired meals included.<br>
+            *We have a few private sleeping rooms available upon request at an extra charge.<br>
+            (first come, first serve)</p>
+
+            <a href="https://buy.stripe.com/bJe5kDdmZ3A15qAcvl0RG0o" class="cta-button" target="_blank" rel="noopener">Register Now</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Castle Grace &nbsp;·&nbsp; 3 Days of Silence</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
